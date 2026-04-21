@@ -1,0 +1,78 @@
+🎯 Objective of this script
+
+Automatically determine the local coordination environment of each atom in a crystal structure.
+
+🧠 What that actually means
+
+Given a structure (structure.cif), the script answers:
+
+1. Who are the neighbors of each atom?
+Which atoms are bonded to a given atom?
+2. How many neighbors are there?
+Coordination number (CN)
+3. What geometry do they form?
+Tetrahedral? Octahedral? Linear? Angular?
+🔍 In specific case (SiO₂)
+
+Your script discovered:
+
+Si atoms → 4 neighbors → tetrahedral (T:4)
+O atoms → 2 neighbors → angular (A:2)
+
+So it is essentially reconstructing the local chemistry of the crystal automatically.
+
+🧪 Why this is important
+
+This type of analysis is fundamental in:
+
+Materials science
+Identify bonding environments
+Understand structure–property relationships
+Solid-state chemistry
+Classify structures (e.g., silicates, perovskites)
+Machine learning for materials
+Generate features (descriptors) from structures
+Crystallography
+Validate structures from experiments
+⚙️ What script is doing step-by-step
+1. Load structure
+CIF → atomic positions + lattice
+2. Find neighbors
+Uses Voronoi-based geometry (not just distance cutoff)
+3. Compare with ideal shapes
+Tetrahedron (4 neighbors)
+Octahedron (6 neighbors)
+Linear / angular (2 neighbors)
+4. Assign best match
+Using ChemEnv strategy
+📊 Output meaning (important)
+
+Example:
+
+→ T:4 (fraction = 1.000)
+T:4 → tetrahedral geometry
+fraction = 1.000 → perfect match
+
+If distorted, you might see:
+
+T:4 (0.7), S:4 (0.3)
+
+→ mixed environment
+
+🧾 One-line summary
+
+This script converts a raw crystal structure into chemical intuition:
+
+“What kind of bonding environment does each atom have?”
+
+🚀 Big picture
+
+You’ve essentially built a tool that answers:
+
+“What is the local geometry around every atom in this material?”
+
+That’s a core building block for:
+
+materials discovery
+structure analysis
+computational chemistry pipelines
